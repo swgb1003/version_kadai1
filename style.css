@@ -3,15 +3,11 @@
    クラブカラーに合わせて --accent を変える
    ========================================= */
 :root {
-  --ground: #f3f3f1;      /* 地の色 */
-  --surface: #e6e6e3;     /* 一段濃い面（表の行など） */
+  --ground: #d3d9df;      /* 地の色（クラブカラーの青に合わせた冷たいグレー） */
+  --surface: #c3cad2;     /* 一段濃い面（表の行など） */
   --ink: #16181a;         /* 本文の色 */
-  --ink-soft: #55595e;    /* 補足の色 */
-<<<<<<< HEAD
-  --accent: #0dd94e;      /* クラブカラー */
-=======
+  --ink-soft: #4a515b;    /* 補足の色 */
   --accent: #190dcd;      /* クラブカラー */
->>>>>>> feature/css_color
   --on-accent: #ffffff;
 
   --font: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
