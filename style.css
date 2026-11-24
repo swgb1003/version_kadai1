@@ -6,15 +6,9 @@
   --ground: #d3d9df;      /* 地の色（クラブカラーの青に合わせた冷たいグレー） */
   --surface: #c3cad2;     /* 一段濃い面（表の行など） */
   --ink: #16181a;         /* 本文の色 */
-<<<<<<< HEAD
-  --ink-soft: #55595e;    /* 補足の色 */
-  --accent: #260cce;      /* クラブカラー */
-  --on-accent: #ffffff;
-=======
   --ink-soft: #4a515b;    /* 補足の色 */
   --accent: #190dcd;      /* クラブカラー */
   --on-accent: #ffffff90;
->>>>>>> feature/backgroundcolor
 
   --font: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
 
