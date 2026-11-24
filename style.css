@@ -7,11 +7,7 @@
   --surface: #e6e6e3;     /* 一段濃い面（表の行など） */
   --ink: #16181a;         /* 本文の色 */
   --ink-soft: #55595e;    /* 補足の色 */
-<<<<<<< HEAD
-  --accent: #0dd94e;      /* クラブカラー */
-=======
-  --accent: #190dcd;      /* クラブカラー */
->>>>>>> feature/css_color
+  --accent: #260cce;      /* クラブカラー */
   --on-accent: #ffffff;
 
   --font: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
