@@ -1,0 +1,292 @@
+/* =========================================
+   トークン（色・文字・余白）
+   クラブカラーに合わせて --accent を変える
+   ========================================= */
+:root {
+  --ground: #f3f3f1;      /* 地の色 */
+  --surface: #e6e6e3;     /* 一段濃い面（表の行など） */
+  --ink: #16181a;         /* 本文の色 */
+  --ink-soft: #55595e;    /* 補足の色 */
+  --accent: #b3122e;      /* クラブカラー */
+  --on-accent: #ffffff;
+
+  --font: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+
+  --size-display: clamp(3.5rem, 11vw, 10rem);
+  --size-h2: clamp(2rem, 4.5vw, 3.5rem);
+  --size-body: 1.0625rem;
+  --size-small: 0.875rem;
+
+  --margin: clamp(16px, 4vw, 48px);
+  --section-gap: clamp(96px, 14vw, 200px);
+  --max: 1280px;
+}
+
+/* =========================================
+   リセット・基本
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--size-body);
+  line-height: 1.7;
+  line-break: strict;
+  word-break: auto-phrase; /* 日本語を文節で折り返す */
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+p,
+dl,
+dd,
+ol,
+ul {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   ヘッダー
+   ========================================= */
+header {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 24px var(--margin) 0;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: clamp(48px, 10vw, 120px);
+}
+
+header h1 {
+  font-size: var(--size-display);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 28px;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  font-weight: 600;
+  text-decoration: none;
+  padding-block: 8px;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+/* =========================================
+   セクション共通
+   ========================================= */
+main section {
+  max-width: var(--max);
+  margin: var(--section-gap) auto 0;
+  padding: 0 var(--margin);
+}
+
+main h2 {
+  font-size: var(--size-h2);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+/* =========================================
+   プロフィール（写真＋データ）
+   ========================================= */
+#profile {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+#profile img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--surface); /* 写真が無いときの面 */
+}
+
+#profile dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 16px 32px;
+  align-content: start;
+}
+
+#profile dt {
+  color: var(--ink-soft);
+}
+
+#profile dd {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  #profile {
+    grid-template-columns: 5fr 7fr;
+    column-gap: clamp(32px, 6vw, 96px);
+  }
+
+  #profile h2 {
+    grid-column: 1 / -1;
+  }
+}
+
+/* =========================================
+   経歴（年＋出来事）
+   ========================================= */
+#career ol {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 24px;
+}
+
+#career li {
+  display: grid;
+  grid-template-columns: 6em 1fr;
+  gap: 16px;
+  font-size: 1.25rem;
+}
+
+#career time {
+  color: var(--accent);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   成績表
+   ========================================= */
+#stats {
+  overflow-x: auto;
+}
+
+@media (max-width: 480px) {
+  #stats table {
+    font-size: var(--size-small);
+  }
+}
+
+#stats table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+#stats th,
+#stats td {
+  padding: 14px clamp(8px, 2vw, 16px);
+  text-align: right;
+}
+
+#stats th:nth-child(-n + 2),
+#stats td:nth-child(-n + 2) {
+  text-align: left;
+}
+
+#stats thead th {
+  background: var(--ink);
+  color: var(--ground);
+  font-weight: 700;
+}
+
+#stats tbody tr:nth-child(even) {
+  background: var(--surface);
+}
+
+/* =========================================
+   プレースタイル
+   ========================================= */
+#play-style p {
+  max-width: 40em;
+  font-size: 1.25rem;
+}
+
+/* =========================================
+   フッター
+   ========================================= */
+footer {
+  margin-top: var(--section-gap);
+  padding: 48px var(--margin);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+footer p {
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+/* =========================================
+   動き（表示時のせり上がり）
+   ========================================= */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+header h1 {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* スクロールで画面に入ったときに動く（対応ブラウザのみ） */
+@supports (animation-timeline: view()) {
+  main h2,
+  #profile img,
+  #profile dl > *,
+  #career li,
+  #stats table,
+  #play-style p {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+/* 動きを減らす設定 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
